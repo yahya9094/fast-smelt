@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
@@ -104,7 +104,7 @@ public class ExampleMod implements ModInitializer {
         });
 
         // پاکسازی حافظه هنگام بسته شدن دنیا
-        ServerWorldEvents.UNLOAD.register((server, level) -> TRACKED_FURNACES.remove(level));
+        ServerLevelEvents.UNLOAD.register((server, level) -> TRACKED_FURNACES.remove(level));
 
         // اجرای تیک‌های اضافه روی کوره‌هایی که ماده خام داخلشان قرار دارد
         ServerTickEvents.END_SERVER_TICK.register(server -> {
